@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>City Roleplay Docs</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        body {
+            min-height: 100vh;
+            display: flex;
+            background-color: #f8f9fa;
+        }
+        .sidebar {
+            width: 280px;
+            background: #212529;
+            color: #fff;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+        }
+        .sidebar .nav-link {
+            color: rgba(255,255,255,.75);
+            cursor: pointer;
+            padding: 10px 20px;
+            border-radius: 0;
+        }
+        .sidebar .nav-link:hover {
+            color: #fff;
+            background: rgba(255,255,255,.1);
+        }
+        .sidebar .nav-link.active {
+            color: #fff;
+            background: #0d6efd;
+            border-left: 4px solid #fff;
+        }
+        .main-content {
+            margin-left: 280px;
+            flex: 1;
+            padding: 40px;
+        }
+        .content-section {
+            display: none;
+            animation: fadeIn 0.3s ease-in;
+        }
+        .content-section.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .card {
+            box-shadow: 0 4px 6px rgba(0,0,0,.05);
+            border: none;
+            border-radius: 12px;
+            margin-bottom: 24px;
+        }
+        .code-block {
+            background: #272822;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: monospace;
+            overflow-x: auto;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar d-flex flex-column flex-shrink-0 pt-4">
+        <a href="#" class="d-flex align-items-center mb-3 mb-md-0 me-md-auto text-white text-decoration-none px-4">
+            <i class="bi bi-buildings-fill fs-3 me-3 text-primary"></i>
+            <span class="fs-4 fw-bold">City Roleplay</span>
+        </a>
+        <hr class="border-secondary mx-3">
+        <ul class="nav nav-pills flex-column mb-auto mt-2" id="nav-menu">
+            <li class="nav-item">
+                <a class="nav-link active" data-target="overview"><i class="bi bi-house-door me-2"></i> Overview</a>
+            </li>
+            <li>
+                <a class="nav-link" data-target="citynpcs"><i class="bi bi-robot me-2"></i> CityNPCs</a>
+            </li>
+            <li>
+                <a class="nav-link" data-target="cityshops"><i class="bi bi-shop me-2"></i> CityShops</a>
+            </li>
+            <li>
+                <a class="nav-link" data-target="cityestates"><i class="bi bi-houses me-2"></i> CityEstates</a>
+            </li>
+            <li>
+                <a class="nav-link" data-target="webservices"><i class="bi bi-cloud-arrow-up me-2"></i> Web Services</a>
+            </li>
+            <li>
+                <a class="nav-link" data-target="commands"><i class="bi bi-terminal me-2"></i> Admin Commands</a>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        
+        <!-- Overview Section -->
+        <div id="overview" class="content-section active">
+            <h1 class="mb-4 fw-bold text-dark">Welcome to City Roleplay Docs</h1>
+            <p class="lead text-muted">A comprehensive guide to configuring, managing, and playing on the ultimate Minecraft 1.21.1 Roleplay Server.</p>
+            
+            <div class="row mt-5">
+                <div class="col-md-4">
+                    <div class="card h-100 p-4">
+                        <i class="bi bi-cpu text-primary fs-1 mb-3"></i>
+                        <h4>AI Driven</h4>
+                        <p class="text-muted">Dynamic NPCs powered by external LLM relays for infinite conversational possibilities and realistic scenarios.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 p-4">
+                        <i class="bi bi-graph-up-arrow text-success fs-1 mb-3"></i>
+                        <h4>Dynamic Economy</h4>
+                        <p class="text-muted">A fully-integrated Saro's Money economy, complete with daily store rotations, real-time banking, and employment.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 p-4">
+                        <i class="bi bi-key text-warning fs-1 mb-3"></i>
+                        <h4>Real Estate</h4>
+                        <p class="text-muted">Automated property management, seamless lease signing, and built-in eviction protocols for delinquent tenants.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CityNPCs Section -->
+        <div id="citynpcs" class="content-section">
+            <h1 class="mb-4 fw-bold"><i class="bi bi-robot text-primary"></i> CityNPCs Module</h1>
+            <div class="card p-4">
+                <h3>Overview</h3>
+                <p>The CityNPCs mod handles AI conversations and the employment/task system. It ties directly into Easy NPCs to hijack interactions.</p>
+                
+                <h4 class="mt-4">Features</h4>
+                <ul class="list-group list-group-flush mb-4">
+                    <li class="list-group-item"><i class="bi bi-check-circle-fill text-success me-2"></i> <strong>Smart Chat GUI:</strong> Players right-click NPCs to open a custom chat UI with a typing indicator.</li>
+                    <li class="list-group-item"><i class="bi bi-check-circle-fill text-success me-2"></i> <strong>Task Hand-offs:</strong> Players can hold an assigned item and right-click the NPC to instantly hand it over for their job.</li>
+                    <li class="list-group-item"><i class="bi bi-check-circle-fill text-success me-2"></i> <strong>Clock-in System:</strong> Players can clock in and out of stores to begin accruing pay.</li>
+                    <li class="list-group-item"><i class="bi bi-check-circle-fill text-success me-2"></i> <strong>Rolling Memory:</strong> Short-term buffers are stored in-game, while persistent long-term summaries are saved in the Python backend.</li>
+                    <li class="list-group-item"><i class="bi bi-check-circle-fill text-success me-2"></i> <strong>Omniscience:</strong> NPCs use Reflection to know your exact Saro's Money bank balance, active store stocks, and vacant properties.</li>
+                </ul>
+
+                <h4>Configuration</h4>
+                <div class="code-block mt-2">
+# citynpcs-server.toml
+[web_service]
+url = "http://localhost:8000"
+api_key = "dev-secret-key"
+timeout_seconds = 5
+max_history = 10
+                </div>
+            </div>
+        </div>
+
+        <!-- CityShops Section -->
+        <div id="cityshops" class="content-section">
+            <h1 class="mb-4 fw-bold"><i class="bi bi-shop text-primary"></i> CityShops Module</h1>
+            <div class="card p-4">
+                <h3>Overview</h3>
+                <p>CityShops implements an "Animal Crossing" style store restock system. Store shelves rotate their inventory daily to incentivize players to return.</p>
+                
+                <h4 class="mt-4">Setting up a Store</h4>
+                <ol>
+                    <li class="mb-2">Place <strong>Shop Display Blocks</strong> in your store building.</li>
+                    <li class="mb-2">Create the store data using <code>/cityshops create &lt;storeId&gt; &lt;DisplayName&gt;</code>.</li>
+                    <li class="mb-2">Link items to the store pool: <code>/cityshops addpool &lt;storeId&gt; &lt;itemId&gt; &lt;priceCents&gt;</code>.</li>
+                    <li class="mb-2">Wait for midnight (or force tick) and watch the items appear on the shelves!</li>
+                </ol>
+
+                <div class="alert alert-info mt-3">
+                    <i class="bi bi-info-circle-fill me-2"></i>
+                    <strong>Note:</strong> Players right-click the display blocks to buy the item. The item is removed and won't be replaced until the next restock cycle.
+                </div>
+            </div>
+        </div>
+
+        <!-- CityEstates Section -->
+        <div id="cityestates" class="content-section">
+            <h1 class="mb-4 fw-bold"><i class="bi bi-houses text-primary"></i> CityEstates Module</h1>
+            <div class="card p-4">
+                <h3>Overview</h3>
+                <p>CityEstates handles real estate, landlord logic, and rent collection.</p>
+                
+                <h4 class="mt-4">Lease Signing Flow</h4>
+                <p>To put a property up for rent:</p>
+                <ol>
+                    <li class="mb-2">Define the property using <code>/cityestates create &lt;id&gt; &lt;Name&gt; &lt;RentPrice&gt;</code>.</li>
+                    <li class="mb-2">Set its description: <code>/cityestates setdesc &lt;id&gt; &lt;Desc&gt;</code>.</li>
+                    <li class="mb-2"><strong>Define the Boundaries:</strong> Run <code>/cityestates setup &lt;id&gt;</code>. Use the <strong>Zoning Tool</strong> to Left-Click (Pos1) and Right-Click (Pos2) the corners of the building, then run <code>/cityestates addregion</code>. Repeat to add multiple boxes for non-square properties!</li>
+                    <li class="mb-2">Place a <strong>Rent Sign Block</strong> outside the door.</li>
+                    <li class="mb-2">Look at the sign and type <code>/cityestates linksign &lt;id&gt;</code>.</li>
+                </ol>
+
+                <div class="alert alert-warning mt-3">
+                    <i class="bi bi-shield-lock-fill me-2"></i>
+                    <strong>Protection:</strong> Once boundaries are defined, CityEstates will block any non-tenants from breaking/placing blocks, or opening chests inside the property!
+                </div>
+
+                <p class="mt-3">When a player right-clicks the sign, they are presented with a beautiful Lease Agreement GUI. Clicking "Sign" deducts the first period's rent and assigns them the property.</p>
+
+                <h4 class="mt-4">Rent Collection</h4>
+                <p>The <code>RentCollectionSystem</code> runs quietly on the server. If a player fails to pay rent at the interval, they enter a Grace Period. If they still cannot pay, they are evicted automatically.</p>
+
+                <h4 class="mt-4"><i class="bi bi-building-up text-info me-2"></i> Hotel Management & AI Attendants</h4>
+                <p>You can group individual rooms into a Hotel and assign an AI NPC to run the lobby!</p>
+                <ol>
+                    <li class="mb-2">Define your individual rooms using the Zoning Tool as normal (e.g. <code>room_101</code>).</li>
+                    <li class="mb-2">Group them into a hotel: <code>/cityestates sethotel room_101 the_plaza</code>.</li>
+                    <li class="mb-2">Hire an AI receptionist: <code>/citynpcs sethotel &lt;npcUuid&gt; the_plaza</code>.</li>
+                </ol>
+                <p>Players can now walk up to the receptionist and talk to them to check in or check out. The AI will <strong>natively trigger</strong> the lease signing or checkout process!</p>
+                
+                <div class="alert alert-danger mt-3">
+                    <i class="bi bi-cash-coin me-2"></i>
+                    <strong>Debt System:</strong> If a player checks out of a hotel and cannot afford their bill, the remaining balance is added to their permanent <strong>Debt Ledger</strong>. Unpaid debts accrue a <strong>0.5% daily interest</strong>. The player can talk to the receptionist to pay off their debt.
+                </div>
+            </div>
+        </div>
+
+        <!-- Web Services Section -->
+        <div id="webservices" class="content-section">
+            <h1 class="mb-4 fw-bold"><i class="bi bi-cloud-arrow-up text-primary"></i> Web Services & AI</h1>
+            <div class="card p-4">
+                <h3>Architecture</h3>
+                <p>The Minecraft mods do not speak directly to OpenAI. Instead, they speak to a custom <strong>FastAPI Web Service</strong>.</p>
+                
+                <h4 class="mt-4">1. Python AI Relay</h4>
+                <p>Located in the <code>city-ai-service</code> directory. Run it using:</p>
+                <div class="code-block mb-3">
+cd city-ai-service
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+pip install fastapi uvicorn pydantic openai
+uvicorn main:app --reload
+                </div>
+                <p>Ensure you have a <code>.env</code> file with your <code>OPENAI_API_KEY</code> set.</p>
+
+                <h4 class="mt-4">2. React Admin Dashboard</h4>
+                <p>Located in the <code>city-ai-dashboard</code> directory. It's a gorgeous TailwindCSS interface to manage your city.</p>
+                <div class="code-block mb-3">
+cd city-ai-dashboard
+npm install
+npm run dev
+                </div>
+            </div>
+        </div>
+
+        <!-- Commands Section -->
+        <div id="commands" class="content-section">
+            <h1 class="mb-4 fw-bold"><i class="bi bi-terminal text-primary"></i> Admin Commands Reference</h1>
+            
+            <div class="card p-4 mb-4">
+                <h4 class="text-primary border-bottom pb-2">/citynpcs</h4>
+                <table class="table table-hover mt-3">
+                    <thead><tr><th>Command</th><th>Permission</th><th>Description</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>/citynpcs testai &lt;prompt&gt;</code></td><td>Admin</td><td>Pings the web service to test connectivity.</td></tr>
+                        <tr><td><code>/citynpcs clockin &lt;storeId&gt;</code></td><td>Player</td><td>Clocks into a specific store.</td></tr>
+                        <tr><td><code>/citynpcs tasks</code></td><td>Player</td><td>Lists all active delivery tasks.</td></tr>
+                        <tr><td><code>/citynpcs clearhistory &lt;npcUuid&gt;</code></td><td>Admin</td><td>Wipes chat memory for an NPC.</td></tr>
+                        <tr><td><code>/citynpcs sethotel &lt;npcUuid&gt; &lt;hotelId&gt;</code></td><td>Admin</td><td>Assigns an NPC as the receptionist for a hotel.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card p-4 mb-4">
+                <h4 class="text-success border-bottom pb-2">/cityshops</h4>
+                <table class="table table-hover mt-3">
+                    <thead><tr><th>Command</th><th>Permission</th><th>Description</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>/cityshops create &lt;id&gt; &lt;name&gt;</code></td><td>Admin</td><td>Creates a new store instance.</td></tr>
+                        <tr><td><code>/cityshops addpool &lt;storeId&gt; &lt;item&gt; &lt;price&gt;</code></td><td>Admin</td><td>Adds an item to the daily rotation pool.</td></tr>
+                        <tr><td><code>/cityshops forcerestock &lt;storeId&gt;</code></td><td>Admin</td><td>Forces shelves to update immediately.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card p-4">
+                <h4 class="text-warning border-bottom pb-2">/cityestates</h4>
+                <table class="table table-hover mt-3">
+                    <thead><tr><th>Command</th><th>Permission</th><th>Description</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>/cityestates create &lt;id&gt; &lt;name&gt; &lt;rent&gt;</code></td><td>Admin</td><td>Registers a property.</td></tr>
+                        <tr><td><code>/cityestates setup &lt;id&gt;</code></td><td>Admin</td><td>Enters Region Setup mode for a property.</td></tr>
+                        <tr><td><code>/cityestates addregion</code></td><td>Admin</td><td>Adds your Zoning Tool selection to the property.</td></tr>
+                        <tr><td><code>/cityestates finishsetup</code></td><td>Admin</td><td>Exits Region Setup mode.</td></tr>
+                        <tr><td><code>/cityestates linksign &lt;id&gt;</code></td><td>Admin</td><td>Binds the property to the sign you're looking at.</td></tr>
+                        <tr><td><code>/cityestates sethotel &lt;id&gt; &lt;hotelId&gt;</code></td><td>Admin</td><td>Groups the room into a hotel.</td></tr>
+                        <tr><td><code>/cityestates evict &lt;id&gt;</code></td><td>Admin</td><td>Forcefully kicks a tenant out.</td></tr>
+                        <tr><td><code>/cityestates viewdebt</code></td><td>Player</td><td>Shows how much unpaid hotel debt you owe.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('.content-section');
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    
+                    // Remove active from all
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    sections.forEach(s => s.classList.remove('active'));
+                    
+                    // Add active to clicked
+                    link.classList.add('active');
+                    const targetId = link.getAttribute('data-target');
+                    document.getElementById(targetId).classList.add('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
